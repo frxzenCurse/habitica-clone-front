@@ -1,0 +1,33 @@
+.loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  transform: translate(-50%, -50%);
+}
+
+.container {
+  transition: 0.3s;
+}
+
+.container.loading {
+  opacity: 0.6;
+}
+
+.stretch-checkbox.ant-checkbox-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.stretch-checkbox .ant-checkbox {
+  width: 100%;
+  height: 100%;
+}
+
+.stretch-checkbox .ant-checkbox::after {
+  width: 28%;
+  height: 52%;
+  inset-inline-start: 24%; 
+  top: 46%; 
+}
