@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import type { CheckboxGroupProps } from "antd/es/checkbox"
 import Text from "antd/es/typography/Text"
 import { TagsSelect } from "./TagsSelect"
+import { FormChecklist } from "./FormChecklist"
 
 interface DailyModalBodyProps {
   tags: Tag[],
@@ -12,6 +13,7 @@ interface DailyModalBodyProps {
   onDelete: () => void,
   form: FormInstance,
   startDate: string | null,
+  initialChecklist: Record<string, boolean>
 }
 
 const frequencies = [
@@ -77,7 +79,7 @@ const options: CheckboxGroupProps<string>['options'] = [
 
 const initialRepeat = repeat.map((item) => item.value);
 
-export const DailyModalBody = ({ tags, actionType, onDelete, form, startDate }: DailyModalBodyProps) => {
+export const DailyModalBody = ({ tags, actionType, onDelete, form, startDate, initialChecklist }: DailyModalBodyProps) => {
 
   const frequency: string | undefined = Form.useWatch('frequency', form)
   const repeatsOn: string | undefined = Form.useWatch('repeatsOn', form)
@@ -103,6 +105,9 @@ export const DailyModalBody = ({ tags, actionType, onDelete, form, startDate }: 
   return (
     <>
       <div>
+        <div className="mb-6">
+          <FormChecklist initialChecklist={initialChecklist} />
+        </div>
         <div className="text-base">
           Дата начала
         </div>

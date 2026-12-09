@@ -2,18 +2,23 @@ import { Button, DatePicker, Form } from "antd"
 import dayjs from "dayjs"
 import type { Tag } from "../../model"
 import { TagsSelect } from "./TagsSelect"
+import { FormChecklist } from "./FormChecklist"
 
 interface TodoModalBodyProps {
   tags: Tag[],
   actionType: string,
   onDelete: () => void,
+  initialChecklist: Record<string, boolean>
 }
 
-export const TodoModalBody = ({ tags, actionType, onDelete }: TodoModalBodyProps) => {
+export const TodoModalBody = ({ tags, actionType, onDelete, initialChecklist }: TodoModalBodyProps) => {
 
   return (
     <>
       <div>
+        <div className="mb-6">
+          <FormChecklist initialChecklist={initialChecklist} />
+        </div>
         <div className="text-base">
           Выполнить до
         </div>

@@ -47,8 +47,8 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
 
   const dispatch = useAppDispatch()
   const { data: tags } = useGetUserTagsQuery()
-  const [create, { isLoading: isUpdateLoading, error: updateError }] = useCreateTaskMutation()
-  const [update, { isLoading: isCreateLoading, error: createError }] = useUpdateTaskMutation()
+  const [createTask, { isLoading: isUpdateLoading, error: updateError }] = useCreateTaskMutation()
+  const [updateTask, { isLoading: isCreateLoading, error: createError }] = useUpdateTaskMutation()
   const [deleteTask, { isLoading: isDeleteLoading, error: deleteError }] = useDeleteTaskMutation()
   const [form] = Form.useForm();
 
@@ -56,17 +56,18 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
   let error = updateError || createError || deleteError
 
   const onFinish: FormProps<TaskForm>['onFinish'] = (values) => {
+    console.log(values)
     const form = updateTaskForm({...values, type: taskType})
-
     if (data) {
       const dto = mapTaskToForm(data)
-      update({...dto, ...form})
+      updateTask({...dto, ...form})
     } else {
-      create({...form})
+      createTask({...form})
     }
   };
 
   function updateTaskForm(form: TaskForm) {
+    // when user select frequency MONTHLY, we set repeat, weekOfMonth/dayOfMonth based on startDate
     if (form.type === 'daily' && form.repeatsOn) {
       const startDate = dayjs(form.startDate)
 
@@ -158,13 +159,15 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
                 actionType={type}
                 onDelete={onDelete}
                 form={form}
-                startDate={data && data.type === 'daily' ? data.startDate : null}
+                startDate={data?.type === 'daily' ? data.startDate : null}
+                initialChecklist={data?.type === 'todo' ? data.checklist : {}}
               />
               :
               <TodoModalBody 
                 tags={tags ? tags : []} 
                 actionType={type}
                 onDelete={onDelete}
+                initialChecklist={data?.type === 'todo' ? data.checklist : {}}
               />
             }
           </div>

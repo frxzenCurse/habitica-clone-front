@@ -9,18 +9,22 @@ export function mapTaskToForm(task: Task): TaskForm {
   };
 
   switch (task.type) {
-    case 'todo':
+    case 'todo': {
       return {
         ...base,
         type: 'todo',
         completed: task.completed,
         completeBefore: task.completeBefore ?? undefined,
+        checklist: task.checklist,
+        collapseChecklist: task.collapseChecklist,
       };
-
-    case 'daily':
+    }
+    case 'daily':{
       return {
         ...base,
         type: 'daily',
+        checklist: task.checklist,
+        collapseChecklist: task.collapseChecklist,
         completed: task.completed,
         streak: task.streak,
         startDate: task.startDate ?? undefined,
@@ -31,8 +35,8 @@ export function mapTaskToForm(task: Task): TaskForm {
         repeatsOn: task.repeatsOn,
         frequency: task.frequency,
       };
-
-    case 'habit':
+    }
+    case 'habit': {
       return {
         ...base,
         type: 'habit',
@@ -41,5 +45,6 @@ export function mapTaskToForm(task: Task): TaskForm {
         counterDown: task.counterDown,
         counterUp: task.counterUp,
       };
+    }
   }
 }

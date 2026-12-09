@@ -2,12 +2,13 @@ import { Button, Checkbox, Dropdown } from "antd"
 import { openModal, type Task } from "../../model"
 import { DeleteOutlined, EditOutlined, ForwardFilled, MinusCircleOutlined, MoreOutlined, PlusCircleOutlined } from "@ant-design/icons"
 import { useAppDispatch } from "../../lib"
-import { useDeleteTaskMutation, useScoreTaskMutation } from "../../api"
+import { useDeleteTaskMutation, useScoreTaskMutation, useUpdateTaskMutation } from "../../api"
 import { RequestContainer } from "./RequestContainer"
 import { TodoItemBottom } from "./TodoItemBottom"
 import { Tags } from "./Tags"
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { TaskChecklist } from "./TaskChecklist"
 
 interface TaskItemProps {
   item: Task,
@@ -15,7 +16,7 @@ interface TaskItemProps {
 }
 
 export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
-  
+
   const {
     attributes,
     listeners,
@@ -29,6 +30,7 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
     animateLayoutChanges: () => false, 
   });
   const dispatch = useAppDispatch()
+  // const [] = useUpdateTaskMutation()
   const [scoreTask, { isLoading: isScoreLoading, error: scoreError }] = useScoreTaskMutation()
   const [deleteTask, { isLoading: isDeleteLoading, error: deleteError }] = useDeleteTaskMutation()
 
@@ -109,6 +111,14 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
             <h6 className="text-xl">{item.title}</h6>
             {item.description &&
               <p className="text-sm mt-2.5">{item.description}</p>}
+            {/* {item.type === 'todo' || item.type === 'daily' ?
+              <TaskChecklist 
+                checklist={item.checklist}
+                collapseChecklist={item.collapseChecklist}
+              /> 
+            :
+              null
+            } */}
             {item.type == 'daily' ?
               <div className="mt-2.5 flex justify-end items-center">
                 <div className="flex items-center">

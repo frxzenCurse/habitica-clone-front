@@ -26,7 +26,31 @@ export const taskApi = rtkApi.injectEndpoints({
         method: 'PUT',
         data: taskForm,
       }),
-      invalidatesTags: ['Task']
+      async onQueryStarted(taskForm, { dispatch, queryFulfilled }) {
+        const patchResult = dispatch(
+          taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
+            const task = draft.find(item => item.id === taskForm.id)
+
+            // for (const [key, value] in Object.entries(taskForm)) {
+            //   task[key] = value
+            // }
+            // if (task) {
+            //   task = {...task, ...taskForm}
+            // }
+
+            // console.log(task)
+            console.log(draft)
+            // taskForm.id
+          })
+        )
+
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      },
+      // invalidatesTags: ['Task']
     }),
     deleteTask: builder.mutation<void, number>({
       query: (id) => ({

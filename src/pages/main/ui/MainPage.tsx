@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useGetUserTasksQuery } from "../../../shared/api";
-import { Navigation, TaskModal, TasksTable } from "../../../shared/ui";
+import { ErrorBoundary, Navigation, TaskModal, TasksTable } from "../../../shared/ui";
 import { useTaskNavigation } from "../model/useTaskNavigation";
 
 export function MainPage() {
@@ -11,7 +11,7 @@ export function MainPage() {
   const searchedTasks = useTaskNavigation(tasks, search, selectedTags);
 
   return (
-    <>
+    <ErrorBoundary>
       <Navigation 
         search={search}
         onChange={value => setSearch(value)}
@@ -20,6 +20,6 @@ export function MainPage() {
       />
       <TasksTable data={searchedTasks} />
       <TaskModal />
-    </>
+    </ErrorBoundary>
   )
 }

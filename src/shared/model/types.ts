@@ -30,12 +30,16 @@ export interface BaseTask {
 
 export interface Todo extends BaseTask {
   type: 'todo',
+  checklist: Record<string, boolean>,
+  collapseChecklist: boolean,
   completed: boolean,
   completeBefore: string | null,
 }
 
 export interface Daily extends BaseTask {
   type: 'daily',
+  checklist: Record<string, boolean>,
+  collapseChecklist: boolean,
   completed: boolean,
   streak: number,
   startDate: string,
