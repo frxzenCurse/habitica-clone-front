@@ -101,6 +101,7 @@ export type ToForm<
 
 // Общие системные поля, которых никогда нет в форме
 type SystemFields = 'createdAt' | 'updatedAt';
+
 type RequiredTaskFileds = 'title' | 'type'
 
 export type TodoForm = ToForm<

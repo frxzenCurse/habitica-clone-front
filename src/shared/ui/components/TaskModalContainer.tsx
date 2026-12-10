@@ -2,14 +2,13 @@ import { Button, Form, Input, type FormProps } from "antd"
 import TextArea from "antd/es/input/TextArea"
 import Title from "antd/es/typography/Title"
 import { useAppDispatch } from "../../lib"
-import { closeModal, type Task, type TaskForm, type TaskTypes } from "../../model"
+import { closeModal, updateTaskFromForm, type Task, type TaskForm, type TaskTypes } from "../../model"
 import { TodoModalBody } from "./TodoModalBody"
 import { useCreateTaskMutation, useDeleteTaskMutation, useGetUserTagsQuery, useUpdateTaskMutation } from "../../api"
 import { HabitModalBody } from "./HabitModalBody"
 import { DailyModalBody } from "./DailyModalBody"
 import { useEffect } from "react"
 import { RequestContainer } from "./RequestContainer"
-import { mapTaskToForm } from "../../helpers"
 import dayjs from "dayjs"
 
 interface TaskModalContainerProps {
@@ -47,24 +46,21 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
 
   const dispatch = useAppDispatch()
   const { data: tags } = useGetUserTagsQuery()
-  const [createTask, { isLoading: isUpdateLoading, error: updateError }] = useCreateTaskMutation()
-  const [updateTask, { isLoading: isCreateLoading, error: createError }] = useUpdateTaskMutation()
-  const [deleteTask, { isLoading: isDeleteLoading, error: deleteError }] = useDeleteTaskMutation()
+  const [createTask, { isLoading, error }] = useCreateTaskMutation()
+  const [updateTask] = useUpdateTaskMutation()
+  const [deleteTask] = useDeleteTaskMutation()
   const [form] = Form.useForm();
 
-  let isLoading = isUpdateLoading || isCreateLoading || isDeleteLoading
-  let error = updateError || createError || deleteError
-
   const onFinish: FormProps<TaskForm>['onFinish'] = (values) => {
-    console.log(values)
     const form = updateTaskForm({...values, type: taskType})
     if (data) {
-      const dto = mapTaskToForm(data)
-      updateTask({...dto, ...form})
+      const updatedTask = updateTaskFromForm(data, form);
+      updateTask(updatedTask)
     } else {
       createTask({...form})
     }
   };
+
 
   function updateTaskForm(form: TaskForm) {
     // when user select frequency MONTHLY, we set repeat, weekOfMonth/dayOfMonth based on startDate

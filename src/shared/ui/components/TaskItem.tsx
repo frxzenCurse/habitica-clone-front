@@ -30,12 +30,9 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
     animateLayoutChanges: () => false, 
   });
   const dispatch = useAppDispatch()
-  // const [] = useUpdateTaskMutation()
-  const [scoreTask, { isLoading: isScoreLoading, error: scoreError }] = useScoreTaskMutation()
-  const [deleteTask, { isLoading: isDeleteLoading, error: deleteError }] = useDeleteTaskMutation()
-
-  let isLoading = isScoreLoading || isDeleteLoading
-  let error = scoreError || deleteError
+  const [updateTask] = useUpdateTaskMutation()
+  const [scoreTask, { isLoading, error }] = useScoreTaskMutation()
+  const [deleteTask] = useDeleteTaskMutation()
 
   const items = [
     {
@@ -111,14 +108,16 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
             <h6 className="text-xl">{item.title}</h6>
             {item.description &&
               <p className="text-sm mt-2.5">{item.description}</p>}
-            {/* {item.type === 'todo' || item.type === 'daily' ?
+            {item.type === 'todo' || item.type === 'daily' ?
               <TaskChecklist 
                 checklist={item.checklist}
                 collapseChecklist={item.collapseChecklist}
+                onCollapse={value => updateTask({...item, collapseChecklist: value})}
+                onChange={checklist => updateTask({...item, checklist})}
               /> 
             :
               null
-            } */}
+            }
             {item.type == 'daily' ?
               <div className="mt-2.5 flex justify-end items-center">
                 <div className="flex items-center">

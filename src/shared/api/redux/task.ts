@@ -20,27 +20,23 @@ export const taskApi = rtkApi.injectEndpoints({
       }),
       invalidatesTags: ['Task']
     }),
-    updateTask: builder.mutation<void, TaskForm>({
-      query: (taskForm) => ({
-        url: ENPOINTS.TASK_ROUTE + taskForm.id,
+    updateTask: builder.mutation<void, Task>({
+      query: (updatedTask) => ({
+        url: ENPOINTS.TASK_ROUTE + updatedTask.id,
         method: 'PUT',
-        data: taskForm,
+        data: updatedTask,
       }),
-      async onQueryStarted(taskForm, { dispatch, queryFulfilled }) {
+      async onQueryStarted(updatedTask, { dispatch, queryFulfilled }) {
         const patchResult = dispatch(
           taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
-            const task = draft.find(item => item.id === taskForm.id)
-
-            // for (const [key, value] in Object.entries(taskForm)) {
-            //   task[key] = value
-            // }
-            // if (task) {
-            //   task = {...task, ...taskForm}
-            // }
-
-            // console.log(task)
-            console.log(draft)
-            // taskForm.id
+            const tasks = draft.map(item => {
+              if (item.id === updatedTask.id) {
+                return {...item, ...updatedTask}
+              }
+              return item
+            })
+            
+            return tasks
           })
         )
 
@@ -49,15 +45,26 @@ export const taskApi = rtkApi.injectEndpoints({
         } catch {
           patchResult.undo();
         }
-      },
-      // invalidatesTags: ['Task']
+      }
     }),
     deleteTask: builder.mutation<void, number>({
       query: (id) => ({
         url: ENPOINTS.TASK_ROUTE + id,
         method: 'DELETE',
       }),
-      invalidatesTags: ['Task']
+      async onQueryStarted(id, { dispatch, queryFulfilled }) {
+        const patchResult = dispatch(
+          taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
+            return draft.filter(item => item.id !== id)
+          })
+        )
+
+        try {
+          await queryFulfilled;
+        } catch {
+          patchResult.undo();
+        }
+      }
     }),
     scoreTask: builder.mutation<void, {id: number, direction: string}>({
       query: ({id, direction}) => ({
