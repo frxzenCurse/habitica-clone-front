@@ -14,6 +14,7 @@ export const ENPOINTS = {
   // task
   TASK_ROUTE: `${API_DOMAIN}/task/`,
   GET_USER_TASKS: `${API_DOMAIN}/task/user`,
+  GET_USER_TASKS_STATISTICS: `${API_DOMAIN}/task/user/statistics`,
   REORDER_TASKS: `${API_DOMAIN}/task/reorder`,
 
   // tags

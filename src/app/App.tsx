@@ -1,4 +1,4 @@
-import { useGetUserQuery } from '../shared/api';
+import { useGetUserQuery, useGetUserTasksStatisticsQuery } from '../shared/api';
 import { getFromLocalStorage } from '../shared/helpers'
 import { Header } from '../shared/ui';
 import { AppRouter } from './routes'
@@ -10,6 +10,11 @@ function App() {
   const { data: user } = useGetUserQuery(undefined, {
     skip: !token,
   });
+
+  // const { data: stat } = useGetUserTasksStatisticsQuery(undefined, {
+  //   skip: !token,
+  // })
+
 
   return (
     <>

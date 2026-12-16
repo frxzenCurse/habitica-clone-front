@@ -1,6 +1,4 @@
 
-// entities
-
 export interface Tag {
   id: number,
   name: string,
@@ -63,8 +61,13 @@ export interface Habit extends BaseTask {
 
 export type Task = Todo | Daily | Habit
 
-
-// forms / dtos
+export interface TaskStatistics {
+  date: string,
+  type: string,
+  completed: boolean,
+  scoreUp: number,
+  scoreDown: number,
+}
 
 export interface LoginFormType {
   username: string,
