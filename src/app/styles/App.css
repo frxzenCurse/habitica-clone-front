@@ -8,6 +8,7 @@
 
 .container {
   transition: 0.3s;
+  max-width: 100%;
 }
 
 .container.loading {

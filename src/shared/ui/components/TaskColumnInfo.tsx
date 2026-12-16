@@ -4,6 +4,7 @@ import type React from "react"
 
 interface TaskColumnInfoProps {
   type: TaskTypes,
+  ref: React.RefObject<HTMLDivElement | null>,
 }
 
 const info: Record<TaskTypes, {title: string, text: string, icon: React.JSX.Element}> = {
@@ -24,9 +25,9 @@ const info: Record<TaskTypes, {title: string, text: string, icon: React.JSX.Elem
   },
 }
 
-export const TaskColumnInfo = ({ type }: TaskColumnInfoProps) => {
+export const TaskColumnInfo = ({ type, ref }: TaskColumnInfoProps) => {
   return (
-    <div className="absolute bottom-5 right-3 left-3 flex flex-col items-center">
+    <div ref={ref} className="absolute bottom-5 right-3 left-3 flex flex-col items-center">
       <div>
         {info[type].icon}
       </div>

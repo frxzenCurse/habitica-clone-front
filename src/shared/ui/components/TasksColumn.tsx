@@ -2,7 +2,7 @@ import { Input, Tabs } from "antd";
 import type { Task, TaskForm, TaskTypes } from "../../model";
 import { TaskItem } from "./TaskItem";
 import Title from "antd/es/typography/Title";
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useCreateTaskMutation, useReorderTasksMutation } from "../../api";
 import { RequestContainer } from "./RequestContainer";
 import dayjs from "dayjs";
@@ -27,9 +27,11 @@ interface TasksColumnProps {
 }
 
 export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey, type }: TasksColumnProps) => {
-
-  const [value, setValue] = useState('')
+  const infoRef = useRef<HTMLDivElement | null>(null)
+  const tasksRef = useRef<HTMLDivElement | null>(null)
+  const [showInfo, setShowInfo] = useState(true)
   const [isFocused, setIsFocused] = useState(false)
+  const [value, setValue] = useState('')
   const [activeTab, setActiveTab] = useState(initialActiveKey)
   const [createTask, { error, isLoading }] = useCreateTaskMutation()
   const [reorderTasks, { isLoading: isReorderLoading }] = useReorderTasksMutation()
@@ -105,6 +107,25 @@ export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey,
     }
   }
 
+  useEffect(() => {
+    if (!tasksRef.current) return;
+    if (!infoRef.current) return;
+    const offset = infoRef.current.offsetTop
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.height > offset) {
+          setShowInfo(false)
+        } else {
+          setShowInfo(true)
+        }
+      }
+    });
+
+    observer.observe(tasksRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <RequestContainer isLoading={isLoading} error={error}>
       <>
@@ -159,7 +180,7 @@ export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey,
             modifiers={[restrictToVerticalAxis, restrictToParentElement]}
           >
             <SortableContext items={data} strategy={verticalListSortingStrategy}>
-              <div className="flex flex-col gap-1 mt-4">
+              <div ref={tasksRef} className="flex flex-col gap-1 mt-4">
                 {filteredData.map(item => 
                   <TaskItem 
                     key={item.id} 
@@ -170,7 +191,8 @@ export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey,
               </div>
             </SortableContext>
           </DndContext>
-          <TaskColumnInfo type={type} />
+          {showInfo &&
+            <TaskColumnInfo ref={infoRef} type={type} />}
         </div>
       </>
     </RequestContainer>

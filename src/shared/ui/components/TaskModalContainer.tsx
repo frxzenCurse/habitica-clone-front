@@ -122,7 +122,9 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
               <div className="mt-3">
                 <Form.Item
                   name="title"
-                  rules={[{ required: true, message: 'Please input your task title!' }]}
+                  rules={[
+                    { required: true, message: 'Пожалуйста введите название задачи!' },
+                  ]}
                 >
                   <Input name="title" />
                 </Form.Item>
@@ -135,7 +137,6 @@ export const TaskModalContainer = ({ data, type, taskType}: TaskModalContainerPr
               <div className="mt-3">
                 <Form.Item
                   name="description"
-                  rules={[{ required: false }]}
                 >
                   <TextArea rows={4} />
                 </Form.Item>
