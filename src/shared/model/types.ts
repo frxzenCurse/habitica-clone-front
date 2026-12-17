@@ -61,13 +61,23 @@ export interface Habit extends BaseTask {
 
 export type Task = Todo | Daily | Habit
 
-export interface TaskStatistics {
+interface BaseStatistics {
   date: string,
-  type: string,
+  title: string,
+}
+export interface TaskStatistics extends BaseStatistics {
+  type: "todo" | "daily",
   completed: boolean,
+}
+export interface HabitStatistics extends BaseStatistics {
+  type: "habit",
   scoreUp: number,
   scoreDown: number,
 }
+
+export type Statistics = TaskStatistics | HabitStatistics
+
+// export 
 
 export interface LoginFormType {
   username: string,

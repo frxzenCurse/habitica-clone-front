@@ -1,3 +1,4 @@
+export { StatisticsCalendar } from "./components/StatisticsCalendar";
 export { ErrorBoundary } from "./components/ErrorBoundary";
 export { TaskModal } from "./components/TaskModal";
 export { TasksTable } from "./components/TasksTable";

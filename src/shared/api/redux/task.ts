@@ -1,4 +1,4 @@
-import type { Task, TaskForm, TaskStatistics } from "../../model";
+import type { Task, TaskForm, Statistics } from "../../model";
 import { ENPOINTS } from "../service/endpoints";
 import type { ReorderRequest } from "../types";
 import { rtkApi } from "./rtkApi";
@@ -12,7 +12,7 @@ export const taskApi = rtkApi.injectEndpoints({
       }),
       providesTags: ['Task']
     }),
-    getUserTasksStatistics: builder.query<TaskStatistics[], void>({
+    getUserTasksStatistics: builder.query<Statistics[], void>({
       query: () => ({
         url: ENPOINTS.GET_USER_TASKS_STATISTICS
       }),
