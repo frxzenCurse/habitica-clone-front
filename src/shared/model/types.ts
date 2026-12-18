@@ -53,6 +53,7 @@ export interface Daily extends BaseTask {
 
 export interface Habit extends BaseTask {
   type: 'habit',
+  frequency: string,
   up: boolean,
   down: boolean,
   counterDown: number,

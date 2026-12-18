@@ -1,4 +1,4 @@
-import { Button, Checkbox, Form } from "antd"
+import { Button, Checkbox, Form, Select } from "antd"
 import type { Tag } from "../../model"
 import { TagsSelect } from "./TagsSelect"
 
@@ -7,6 +7,21 @@ interface HabitModalBodyProps {
   actionType: string,
   onDelete: () => void,
 }
+
+const frequencies = [
+  {
+    value: 'daily',
+    label: 'ежедневно',
+  },
+  {
+    value: 'weekly',
+    label: 'еженедельно',
+  },
+  {
+    value: 'monthly',
+    label: 'ежемесячно',
+  },
+]
 
 export const HabitModalBody = ({ tags, actionType, onDelete }: HabitModalBodyProps) => {
 
@@ -29,6 +44,20 @@ export const HabitModalBody = ({ tags, actionType, onDelete }: HabitModalBodyPro
         >
           <Checkbox>Вредная</Checkbox>
         </Form.Item>
+      </div>
+      <div>
+        <div className="text-base">
+          Сбросить счётчик
+        </div>
+        <div className="mt-3">
+          <Form.Item
+            name="frequency"
+          >
+            <Select
+              options={frequencies}
+            />
+          </Form.Item>
+        </div>
       </div>
       <div className="mt-3">
         <div className="text-base">

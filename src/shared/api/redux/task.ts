@@ -16,6 +16,7 @@ export const taskApi = rtkApi.injectEndpoints({
       query: () => ({
         url: ENPOINTS.GET_USER_TASKS_STATISTICS
       }),
+      providesTags: ['Task']
     }),
     createTask: builder.mutation<void, TaskForm>({
       query: (taskForm) => ({
@@ -31,26 +32,26 @@ export const taskApi = rtkApi.injectEndpoints({
         method: 'PUT',
         data: updatedTask,
       }),
-      async onQueryStarted(updatedTask, { dispatch, queryFulfilled }) {
-        const patchResult = dispatch(
-          taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
-            const tasks = draft.map(item => {
-              if (item.id === updatedTask.id) {
-                return {...item, ...updatedTask}
-              }
-              return item
-            })
-            
-            return tasks
-          })
-        )
+      // async onQueryStarted(updatedTask, { dispatch, queryFulfilled }) {
+      //   const patchResult = dispatch(
+      //     taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
+      //       const tasks = draft.map(item => {
+      //         if (item.id === updatedTask.id) {
+      //           return {...item, ...updatedTask}
+      //         }
+      //         return item
+      //       })
+      //       return tasks
+      //     })
+      //   )
 
-        try {
-          await queryFulfilled;
-        } catch {
-          patchResult.undo();
-        }
-      }
+      //   try {
+      //     await queryFulfilled;
+      //   } catch {
+      //     patchResult.undo();
+      //   }
+      // },
+      invalidatesTags: ['Task']
     }),
     deleteTask: builder.mutation<void, number>({
       query: (id) => ({
@@ -71,7 +72,7 @@ export const taskApi = rtkApi.injectEndpoints({
         }
       }
     }),
-    scoreTask: builder.mutation<void, {id: number, direction: string}>({
+    scoreTask: builder.mutation<void, {id: number, direction: 'up' | 'down'}>({
       query: ({id, direction}) => ({
         url: `task/${id}/score/${direction}`,
         method: 'POST'

@@ -80,7 +80,6 @@ const options: CheckboxGroupProps<string>['options'] = [
 const initialRepeat = repeat.map((item) => item.value);
 
 export const DailyModalBody = ({ tags, actionType, onDelete, form, startDate, initialChecklist }: DailyModalBodyProps) => {
-
   const frequency: string | undefined = Form.useWatch('frequency', form)
   const repeatsOn: string | undefined = Form.useWatch('repeatsOn', form)
   const everyX: number | undefined = Form.useWatch('everyX', form)

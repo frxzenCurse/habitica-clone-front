@@ -1,7 +1,7 @@
 import { Popover } from "antd";
 import type { ReactNode } from "react";
 import type { Statistics } from "../../model";
-import { CheckOutlined, CloseOutlined } from "@ant-design/icons";
+import { ArrowDownOutlined, ArrowUpOutlined, CheckOutlined, CloseOutlined } from "@ant-design/icons";
 
 interface CalendarPopoverProps {
   children: ReactNode,
@@ -25,7 +25,11 @@ export const CalendarPopover = ({ children, data }: CalendarPopoverProps) => {
           <div>
             <b>Результат: </b>
             {item.type === 'habit' ? 
-              <span>+{item.scoreUp} | -{item.scoreDown}</span>
+              <span>
+                +{item.scoreUp} <ArrowUpOutlined style={{ color: 'green'}} />
+                {" "}|{" "} 
+                -{item.scoreDown} <ArrowDownOutlined style={{ color: 'red' }} />
+                </span>
               :
               <span>
                 {item.completed ?

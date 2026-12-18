@@ -70,7 +70,7 @@ function mapStatistics(data: Statistics[]) {
 
 export const StatisticsCalendar = ({ data }: StatisticsCalendarProps) => {
   const statistics = mapStatistics(data)
-  console.log(statistics)
+
   const dateCellRender = (value: Dayjs) => {
     const cellData = getCellData(value, statistics);
 

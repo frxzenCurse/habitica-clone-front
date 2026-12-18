@@ -127,25 +127,25 @@ export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey,
   }, []);
 
   return (
-    <RequestContainer isLoading={isLoading} error={error}>
-      <>
-        <div className="flex justify-between items-center">
-          <Title level={5}>
-            {title} 
-            {filteredData.length ?
-              <span className="inline-block w-6 h-6 text-center bg-sky-600 ml-1 rounded-xl text-white"> {filteredData.length}</span>
-              :
-              null
-            }
-          </Title>
-          <Tabs
-            size="small"
-            items={items} 
-            onChange={key => setActiveTab(key)} 
-            defaultActiveKey={initialActiveKey}
-          />
-        </div>
-        <div className="bg-gray-300 p-4 relative" style={{minHeight: '600px'}}>
+    <div className="h-full">
+      <div className="flex justify-between items-center">
+        <Title level={5}>
+          {title} 
+          {filteredData.length ?
+            <span className="inline-block w-6 h-6 text-center bg-sky-600 ml-1 rounded-xl text-white"> {filteredData.length}</span>
+            :
+            null
+          }
+        </Title>
+        <Tabs
+          size="small"
+          items={items} 
+          onChange={key => setActiveTab(key)} 
+          defaultActiveKey={initialActiveKey}
+        />
+      </div>
+      <div className="p-4 relative min-h-150 h-full bg-gray-300">
+        <RequestContainer isLoading={isLoading} error={error}>
           <div>
             <Input 
               name="addTask" 
@@ -173,28 +173,28 @@ export const TasksColumn = ({ placeholder, data, title, items, initialActiveKey,
               }
             </AnimatePresence>
           </div>
-          <DndContext
-            sensors={sensors}
-            collisionDetection={closestCenter}
-            onDragEnd={handleDragEnd}
-            modifiers={[restrictToVerticalAxis, restrictToParentElement]}
-          >
-            <SortableContext items={data} strategy={verticalListSortingStrategy}>
-              <div ref={tasksRef} className="flex flex-col gap-1 mt-4">
-                {filteredData.map(item => 
-                  <TaskItem 
-                    key={item.id} 
-                    item={item} 
-                    isDragDisabled={isDragDisabled || isReorderLoading}
-                  />
-                )}
-              </div>
-            </SortableContext>
-          </DndContext>
-          {showInfo &&
-            <TaskColumnInfo ref={infoRef} type={type} />}
-        </div>
-      </>
-    </RequestContainer>
+        </RequestContainer>
+        <DndContext
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+          modifiers={[restrictToVerticalAxis, restrictToParentElement]}
+        >
+          <SortableContext items={data} strategy={verticalListSortingStrategy}>
+            <div ref={tasksRef} className="flex flex-col gap-1 mt-4">
+              {filteredData.map(item => 
+                <TaskItem 
+                  key={item.id} 
+                  item={item} 
+                  isDragDisabled={isDragDisabled || isReorderLoading}
+                />
+              )}
+            </div>
+          </SortableContext>
+        </DndContext>
+        {showInfo &&
+          <TaskColumnInfo ref={infoRef} type={type} />}
+      </div>
+    </div>
   )
 }

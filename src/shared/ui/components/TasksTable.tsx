@@ -78,7 +78,6 @@ function mapTasks(tasks: Task[]) {
 }
 
 export const TasksTable = ({ data }: TasksTableProps) => {
-  console.log(data)
   const tasks: Record<string, Task[]> = mapTasks(data)
 
   return (

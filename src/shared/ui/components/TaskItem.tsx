@@ -77,11 +77,17 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
     userSelect: 'none',
   };
 
+  let isCompleted = false
+
+  if (item.type !== 'habit' && item.completed || item.type === 'daily' && !item.isDue) {
+    isCompleted = true
+  }
+
   return (
     <div ref={setNodeRef} style={style} {...attributes} {...listeners}>
       <RequestContainer isLoading={isLoading} error={error}>
         <div className='flex rounded-lg overflow-hidden min-h-16 relative container'>
-          <div className="py-4 px-2 bg-orange-500">
+          <div className={`py-4 px-2 ${isCompleted ? 'bg-gray-500' : 'bg-orange-500'}`}>
             {item.type === 'habit' ?
               <div className={item.up ? '' : 'opacity-60 pointer-events-none'}>
                 <Button
@@ -92,7 +98,7 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
                   onClick={() => scoreTask({id: item.id, direction: 'up'})}
                 />
               </div>
-              : item.type === 'todo' || item.type === 'daily' ?
+              :
               <div className="w-6 h-6">
                 <Checkbox 
                   className="stretch-checkbox"
@@ -100,24 +106,19 @@ export const TaskItem = ({ item, isDragDisabled }: TaskItemProps) => {
                   onChange={e => onChange(e.target.checked)} 
                 />
               </div>
-              :
-              null
             }
           </div>
           <div className="p-4 bg-white w-full relative">
             <h6 className="text-xl">{item.title}</h6>
             {item.description &&
               <p className="text-sm mt-2.5">{item.description}</p>}
-            {item.type === 'todo' || item.type === 'daily' ?
+            {item.type !== 'habit' &&
               <TaskChecklist 
                 checklist={item.checklist}
                 collapseChecklist={item.collapseChecklist}
                 onCollapse={value => updateTask({...item, collapseChecklist: value})}
                 onChange={checklist => updateTask({...item, checklist})}
-              /> 
-            :
-              null
-            }
+              />}
             {item.type == 'daily' ?
               <div className="mt-2.5 flex justify-end items-center">
                 <div className="flex items-center">

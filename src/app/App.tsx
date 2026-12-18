@@ -6,10 +6,10 @@ import './styles/App.css'
 
 // TODO: Переместить этот запрос? мб в Header
 function App() {
-  const token = getFromLocalStorage('access_token')
-  const { data: user } = useGetUserQuery(undefined, {
-    skip: !token,
-  });
+  // const token = getFromLocalStorage('access_token')
+  // const { data: user } = useGetUserQuery(undefined, {
+  //   skip: !token,
+  // });
 
   return (
     <>
