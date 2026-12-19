@@ -16,7 +16,7 @@ export const taskApi = rtkApi.injectEndpoints({
       query: () => ({
         url: ENPOINTS.GET_USER_TASKS_STATISTICS
       }),
-      providesTags: ['Task']
+      providesTags: ['Statistics']
     }),
     createTask: builder.mutation<void, TaskForm>({
       query: (taskForm) => ({
@@ -26,32 +26,30 @@ export const taskApi = rtkApi.injectEndpoints({
       }),
       invalidatesTags: ['Task']
     }),
-    updateTask: builder.mutation<void, Task>({
+    updateTask: builder.mutation<Task, Task>({
       query: (updatedTask) => ({
         url: ENPOINTS.TASK_ROUTE + updatedTask.id,
         method: 'PUT',
         data: updatedTask,
       }),
-      // async onQueryStarted(updatedTask, { dispatch, queryFulfilled }) {
-      //   const patchResult = dispatch(
-      //     taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
-      //       const tasks = draft.map(item => {
-      //         if (item.id === updatedTask.id) {
-      //           return {...item, ...updatedTask}
-      //         }
-      //         return item
-      //       })
-      //       return tasks
-      //     })
-      //   )
-
-      //   try {
-      //     await queryFulfilled;
-      //   } catch {
-      //     patchResult.undo();
-      //   }
-      // },
-      invalidatesTags: ['Task']
+      async onQueryStarted(updatedTask, { dispatch, queryFulfilled }) {
+        try {
+          const { data: task } = await queryFulfilled;
+          dispatch(
+            taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
+              return draft.map(item => {
+                if (item.id === updatedTask.id) {
+                  return task
+                }
+                return item
+              })
+            })
+          );
+        } catch(e) {
+          console.error(e)
+        }
+      },
+      invalidatesTags: ['Statistics'],
     }),
     deleteTask: builder.mutation<void, number>({
       query: (id) => ({
@@ -70,14 +68,32 @@ export const taskApi = rtkApi.injectEndpoints({
         } catch {
           patchResult.undo();
         }
-      }
+      },
+      invalidatesTags: ['Statistics'],
     }),
-    scoreTask: builder.mutation<void, {id: number, direction: 'up' | 'down'}>({
+    scoreTask: builder.mutation<Task, {id: number, direction: 'up' | 'down'}>({
       query: ({id, direction}) => ({
         url: `task/${id}/score/${direction}`,
         method: 'POST'
       }),
-      invalidatesTags: ['Task']
+      async onQueryStarted({ id, direction }, { dispatch, queryFulfilled }) {
+        try {
+          const { data: task } = await queryFulfilled;
+          dispatch(
+            taskApi.util.updateQueryData('getUserTasks', undefined, (draft) => {
+              return draft.map(item => {
+                if (item.id === id) {
+                  return task
+                }
+                return item
+              })
+            })
+          );
+        } catch(e) {
+          console.error(e)
+        }
+      },
+      invalidatesTags: ['Statistics'],
     }),
     reorderTasks: builder.mutation<void, ReorderRequest>({
       query: ({ taskIds }) => ({

@@ -4,6 +4,6 @@ import { axiosBaseQuery } from "../service/axiosBaseQuery";
 export const rtkApi = createApi({
   reducerPath: 'api',
   baseQuery: axiosBaseQuery(),
-  tagTypes: ['Auth', 'Task', 'Tag'],
+  tagTypes: ['Auth', 'Task', 'Tag', 'Statistics'],
   endpoints: () => ({})
 })
